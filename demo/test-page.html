@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIXEL TOOLKIT — pagina di test</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #1c2230; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f5f9; line-height: 1.5; }
+    header.site {
+      position: sticky; top: 0; z-index: 5; height: 56px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #ffffff; border-bottom: 1px solid #d9deea;
+    }
+    header.site nav { display: flex; gap: 16px; }
+    header.site a { color: #3b4a6b; text-decoration: none; }
+    .fixed-badge {
+      position: fixed; right: 16px; bottom: 16px; width: 140px; height: 44px; border-radius: 22px;
+      background: #1c2230; color: #fff; display: grid; place-items: center; font-size: 13px; z-index: 4;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 32px 24px 120px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 48px 0 12px; font-size: 18px; }
+    p.hint { margin: 0 0 16px; color: #5a6786; font-size: 14px; }
+    code { background: #e6eaf3; padding: 1px 5px; border-radius: 4px; }
+
+    /* 1. Gap noti: A e B affiancati con 40px orizzontali, card + titolo con 24px verticali */
+    .row { display: flex; align-items: flex-start; }
+    .box-a { width: 160px; height: 100px; background: #9fd8ff; }
+    .box-b { width: 120px; height: 60px; margin-left: 40px; background: #ffc6a8; }
+    .card { width: 320px; height: 180px; background: #fff; border: 1px solid #cfd6e6; border-radius: 12px; padding: 16px; }
+    .card .title { margin: 0; font-size: 18px; }
+    .below-card { width: 280px; height: 36px; margin-top: 24px; background: #d6f5c9; border-radius: 6px; display: grid; place-items: center; }
+
+    /* 2. Diagonale */
+    .diag { position: relative; height: 220px; }
+    .diag .d1 { position: absolute; left: 0; top: 0; width: 100px; height: 100px; background: #e1d4ff; }
+    .diag .d2 { position: absolute; left: 130px; top: 140px; width: 50px; height: 50px; background: #ffd9e6; }
+
+    /* 3. Box model: margin / border / padding */
+    .bm-outer { background: #fff; padding: 24px; border: 1px solid #cfd6e6; }
+    .bm-target { margin: 16px 24px 32px 8px; border: 4px solid #6b5bd2; padding: 12px 20px 12px 8px; width: 360px; background: #f1eeff; }
+
+    /* 4. Contenitori annidati e overflow */
+    .scroller { height: 160px; overflow: auto; border: 1px solid #cfd6e6; background: #fff; padding: 8px; }
+    .scroller .item { height: 56px; margin-bottom: 8px; background: #e9f0ff; border-radius: 6px; display: grid; place-items: center; }
+
+    /* 5. Trasformazioni */
+    .transforms { display: flex; gap: 48px; padding: 24px 0 48px; }
+    .rot { width: 140px; height: 60px; background: #ffe7a8; transform: rotate(12deg); }
+    .scl { width: 100px; height: 60px; background: #c8f0e6; transform: scale(1.4); transform-origin: left top; }
+
+    /* 6. Elementi inline, gap flex e grid */
+    .pill { background: #e6eaf3; padding: 8px 16px; border-radius: 99px; margin: 0 8px; }
+    .flexgap { display: flex; gap: 16px; }
+    .flexgap > div { flex: 1; height: 56px; background: #dbe6ff; border-radius: 8px; }
+    .gridgap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 20px; }
+    .gridgap > div { height: 48px; background: #ffe3d1; border-radius: 8px; }
+
+    /* 7. Modulo: la selezione non deve inviarlo né navigare */
+    form { display: flex; gap: 12px; align-items: center; }
+    form input { padding: 8px 12px; border: 1px solid #b9c2d8; border-radius: 6px; }
+    form button { padding: 8px 16px; border: 0; border-radius: 6px; background: #1c2230; color: #fff; cursor: pointer; }
+    #submit-log { font-size: 13px; color: #b3261e; }
+
+    iframe { border: 1px solid #cfd6e6; background: #fff; width: 100%; height: 120px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .tall { height: 700px; background: linear-gradient(#f3f5f9, #e1e7f5); margin-top: 32px; border-radius: 12px; display: grid; place-items: center; color: #5a6786; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <strong>Test page</strong>
+    <nav><a href="#uno">Uno</a><a href="#due">Due</a><a href="https://example.com/navigazione-di-prova">Link esterno</a></nav>
+  </header>
+  <div class="fixed-badge">position: fixed</div>
+
+  <main>
+    <h1>Pagina di test — PIXEL TOOLKIT</h1>
+    <p class="hint">Elementi con dimensioni e spaziature note per verificare Inspect, Measure, Ruler, Box Model e griglia. Attiva l'estensione dall'icona (o Alt+Shift+P).</p>
+
+    <h2 id="uno">1 · Gap orizzontale e verticale noti</h2>
+    <p class="hint"><code>.box-a</code> 160×100 e <code>.box-b</code> 120×60 distano 40 CSS px in orizzontale (B è allineato in alto: sovrapposizione verticale 60). La card è 320×180 e il blocco sotto dista 24 CSS px (verticale).</p>
+    <div class="row" id="row-ab"><div class="box-a">A</div><div class="box-b">B</div></div>
+    <div style="height:24px"></div>
+    <div class="card"><h3 class="title">Card title</h3><p>Contenuto della card</p></div>
+    <div class="below-card">margin-top: 24px</div>
+
+    <h2 id="due">2 · Posizione diagonale</h2>
+    <p class="hint">Gap orizzontale 30, verticale 40 → distanza minima 50 CSS px.</p>
+    <div class="diag"><div class="d1">D1</div><div class="d2">D2</div></div>
+
+    <h2>3 · Box model</h2>
+    <p class="hint"><code>.bm-target</code>: margin 16/24/32/8, border 4, padding 12/20/12/8, width 360 (border-box).</p>
+    <div class="bm-outer"><div class="bm-target">Elemento con margin, border e padding</div></div>
+
+    <h2>4 · Overflow e contenitori annidati</h2>
+    <div class="two">
+      <div class="scroller" id="scroller">
+        <div class="item">item 1</div><div class="item">item 2</div><div class="item">item 3</div>
+        <div class="item">item 4</div><div class="item">item 5</div><div class="item">item 6</div>
+      </div>
+      <div class="bm-outer"><div class="bm-outer"><div class="bm-outer"><span class="pill">Annidato (3 livelli): ↑ / ↓ per padre/figlio</span></div></div></div>
+    </div>
+
+    <h2>5 · Trasformazioni CSS</h2>
+    <p class="hint">Viene misurato il bounding box del risultato trasformato, non la forma ruotata.</p>
+    <div class="transforms"><div class="rot">rotate(12deg)</div><div class="scl">scale(1.4)</div></div>
+
+    <h2>6 · Inline, flex gap e grid gap</h2>
+    <p>Testo con <span class="pill">pill inline</span> e <span class="pill">un'altra pill</span> nella stessa riga.</p>
+    <div class="flexgap"><div></div><div></div><div></div></div>
+    <p></p>
+    <div class="gridgap"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+    <h2>7 · Modulo e link (non devono partire durante la selezione)</h2>
+    <form id="demo-form"><input name="q" placeholder="Campo di testo (le scorciatoie sono disattivate qui)"><button type="submit">Invia</button></form>
+    <p id="submit-log"></p>
+    <p><a href="https://example.com/navigazione-di-prova" id="ext-link">Link esterno</a> — durante Inspect/Measure/Ruler il clic non deve navigare.</p>
+
+    <h2>8 · Shadow DOM e iframe</h2>
+    <div class="two">
+      <div id="shadow-host"></div>
+      <iframe id="same-origin" title="same-origin" srcdoc="<body style='margin:0;font:14px system-ui'><div id='in' style='margin:16px;padding:12px;background:#dbe6ff;width:200px'>Dentro iframe same-origin</div></body>"></iframe>
+    </div>
+    <p></p>
+    <iframe id="cross-origin" title="cross-origin" sandbox srcdoc="<body style='margin:0;font:14px system-ui;padding:16px'>iframe sandboxed (origine opaca): contenuto non accessibile</body>"></iframe>
+
+    <div class="tall">Area alta per provare scroll, sticky header e misure bloccate</div>
+  </main>
+
+  <script>
+    const host = document.getElementById('shadow-host');
+    const root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>.s{padding:16px;background:#d6f5c9;border-radius:8px}</style><div class="s">Contenuto in Shadow DOM aperto</div>';
+    document.getElementById('demo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('submit-log').textContent = 'Modulo inviato (evento submit ricevuto dalla pagina)';
+    });
+  </script>
+</body>
+</html>

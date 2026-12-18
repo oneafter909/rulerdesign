@@ -1,0 +1,32 @@
+{
+  "name": "pixel-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Estensione Chrome e Firefox per misurare e ispezionare interfacce web.",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "demo": "node scripts/serve-demo.mjs",
+    "build:chrome": "npm run typecheck && node scripts/build.mjs chrome",
+    "build:firefox": "npm run typecheck && node scripts/build.mjs firefox",
+    "dev:firefox": "node scripts/dev.mjs firefox"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
