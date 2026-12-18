@@ -7,7 +7,7 @@ import brand from '../brand.json';
 import { START_KEY } from '../shared/constants';
 
 const BADGE_RESET_MS = 4000;
-const MENU_ID = 'pixel-toolkit-inspect';
+const MENU_ID = 'rulerdesign-inspect';
 
 async function showUnsupported(tabId: number): Promise<void> {
   await chrome.action.setBadgeBackgroundColor({ tabId, color: '#ff5d73' });
@@ -15,11 +15,11 @@ async function showUnsupported(tabId: number): Promise<void> {
   await chrome.action.setTitle({
     tabId,
     title:
-      'PIXEL TOOLKIT non può attivarsi su questa pagina (pagine interne del browser, store delle estensioni, viewer PDF e altri contesti protetti non sono scriptabili).',
+      `${brand.name} non può attivarsi su questa pagina (pagine interne del browser, store delle estensioni, viewer PDF e altri contesti protetti non sono scriptabili).`,
   });
   setTimeout(() => {
     void chrome.action.setBadgeText({ tabId, text: '' }).catch(() => undefined);
-    void chrome.action.setTitle({ tabId, title: 'PIXEL TOOLKIT — attiva la toolbar su questa scheda' }).catch(() => undefined);
+    void chrome.action.setTitle({ tabId, title: chrome.runtime.getManifest().action!.default_title! }).catch(() => undefined);
   }, BADGE_RESET_MS);
 }
 
@@ -33,7 +33,7 @@ chrome.action.onClicked.addListener(async (tab) => {
   }
 });
 
-/* Voce «Ispeziona con Ruler» nel menu contestuale della pagina. */
+/* Voce «Ispeziona con RulerDesign» nel menu contestuale della pagina. */
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: MENU_ID, title: brand.menuTitle, contexts: ['all'] });

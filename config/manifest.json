@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "PIXEL TOOLKIT",
-  "short_name": "Pixel Toolkit",
+  "name": "RulerDesign",
+  "short_name": "RulerDesign",
   "version": "0.1.0",
   "description": "Righello, inspector e misuratore di spaziature per designer e frontend developer. Tutto locale, nessuna telemetria.",
   "minimum_chrome_version": "120",
@@ -12,7 +12,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "PIXEL TOOLKIT — attiva la toolbar su questa scheda",
+    "default_title": "RulerDesign — attiva la toolbar su questa scheda",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"

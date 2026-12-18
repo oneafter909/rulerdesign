@@ -1,12 +1,12 @@
-# 📐 Pixel Toolkit
+# 📐 RulerDesign
 
 **Un righello per le pagine web, direttamente in Chrome e Firefox.**
 
-Nel mockup ci sono 24 px tra il titolo e il pulsante. Nella pagina che hai davanti sembrano di più. Con Pixel Toolkit selezioni i due elementi e leggi la distanza direttamente sulla pagina. Se trovi 32 px, puoi copiare la misura e allegarla alla segnalazione.
+Nel mockup ci sono 24 px tra il titolo e il pulsante. Nella pagina che hai davanti sembrano di più. Con RulerDesign selezioni i due elementi e leggi la distanza direttamente sulla pagina. Se trovi 32 px, puoi copiare la misura e allegarla alla segnalazione.
 
 ## 🎯 A cosa serve
 
-Pixel Toolkit aiuta chi disegna, sviluppa o verifica un’interfaccia a confrontare il progetto con quello che il browser mostra davvero. Puoi controllare se le schede di una griglia sono allineate, confrontare il padding di due pulsanti o capire quanto spazio resta ai lati di una colonna quando ridimensioni la finestra.
+RulerDesign aiuta chi disegna, sviluppa o verifica un’interfaccia a confrontare il progetto con quello che il browser mostra davvero. Puoi controllare se le schede di una griglia sono allineate, confrontare il padding di due pulsanti o capire quanto spazio resta ai lati di una colonna quando ridimensioni la finestra.
 
 Il confronto con il mockup lo fai tu. L’estensione misura la pagina aperta e disegna linee, guide ed etichette sopra il contenuto. Quando chiudi la barra, i riferimenti spariscono e il layout resta com’era.
 
@@ -25,7 +25,7 @@ Il confronto con il mockup lo fai tu. L’estensione misura la pagina aperta e d
 
 ## 👋 La prima misura
 
-1. Apri una pagina e fai clic sull’icona di Pixel Toolkit oppure premi `Alt+Shift+P`.
+1. Apri una pagina e fai clic sull’icona di RulerDesign oppure premi `Alt+Shift+P`.
 2. Premi `M`, poi fai clic sul primo elemento e sul secondo. Le linee mostrano le distanze orizzontali e verticali in pixel CSS.
 3. Premi `C` per copiare il riepilogo oppure fai clic su un singolo valore per copiare solo quello.
 4. Premi `Esc` per annullare la selezione. Premi di nuovo `Esc` per uscire dalla modalità di misura e tornare a usare i link della pagina.
@@ -34,7 +34,7 @@ Se selezioni il testo invece del pulsante che lo contiene, usa `↑` per risalir
 
 ## 🔒 Privacy e limiti
 
-Pixel Toolkit si attiva su richiesta nella scheda corrente. Le misure restano nel browser. L’estensione salva in locale solo le preferenze, come il tema, le unità e la posizione della barra. Non richiede un account e non invia dati a un server.
+RulerDesign si attiva su richiesta nella scheda corrente. Le misure restano nel browser. L’estensione salva in locale solo le preferenze, come il tema, le unità e la posizione della barra. Non richiede un account e non invia dati a un server.
 
 - Se sull’icona compare **!**, prova una normale pagina web. I browser proteggono le pagine interne, gli store delle estensioni e i lettori PDF integrati.
 - Per un riquadro incorporato da un’altra origine (`iframe`) puoi misurare il contenitore esterno. Il browser impedisce di selezionare gli elementi al suo interno.

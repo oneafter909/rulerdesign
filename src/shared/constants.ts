@@ -4,11 +4,11 @@ import type { Settings, ToolbarState } from './types';
 export const PRODUCT_NAME: string = brand.name;
 export const PRODUCT_TAGLINE: string = brand.tagline;
 
-export const HOST_TAG = 'pixel-toolkit-root';
+export const HOST_TAG = 'rulerdesign-root';
 export const STORAGE_KEY = 'pixelToolkit.v1';
-export const GLOBAL_KEY = '__pixelToolkit__';
+export const GLOBAL_KEY = '__rulerDesign__';
 /** Impostata dal service worker prima dell'iniezione quando l'avvio arriva dal menu contestuale. */
-export const START_KEY = '__pixelToolkitStart__';
+export const START_KEY = '__rulerDesignStart__';
 
 /** Tolleranza (CSS px) per considerare due bordi/centri allineati. */
 export const ALIGN_EPSILON = 0.5;

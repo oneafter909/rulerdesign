@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
       cssCodeSplit: false,
       lib: isBackground
         ? { entry: 'src/background/index.ts', formats: ['es'], fileName: () => 'background.js' }
-        : { entry: 'src/content/bootstrap.ts', formats: ['iife'], name: 'PixelToolkitContent', fileName: () => 'content.js' },
+        : { entry: 'src/content/bootstrap.ts', formats: ['iife'], name: 'RulerDesignContent', fileName: () => 'content.js' },
     },
   };
 });

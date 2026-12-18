@@ -1,5 +1,5 @@
 /**
- * Motore geometrico di PIXEL TOOLKIT.
+ * Motore geometrico di RulerDesign.
  *
  * Tutte le funzioni sono pure, indipendenti dal DOM e lavorano in CSS px senza arrotondare:
  * l'arrotondamento avviene soltanto in fase di visualizzazione (vedi `units.ts`).
