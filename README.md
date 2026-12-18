@@ -4,6 +4,10 @@
 
 Nel mockup ci sono 24 px tra il titolo e il pulsante. Nella pagina che hai davanti sembrano di più. Con RulerDesign selezioni i due elementi e leggi la distanza direttamente sulla pagina. Se trovi 32 px, puoi copiare la misura e allegarla alla segnalazione.
 
+![Measure mostra 40 px tra i riquadri A e B e le dimensioni di entrambi nel pannello laterale](docs/screenshots/measure.png)
+
+*Nella demo premi `M` e seleziona A e B. La linea azzurra indica i **40 px** tra i due bordi.*
+
 ## 🎯 A cosa serve
 
 RulerDesign aiuta chi disegna, sviluppa o verifica un’interfaccia a confrontare il progetto con quello che il browser mostra davvero. Puoi controllare se le schede di una griglia sono allineate, confrontare il padding di due pulsanti o capire quanto spazio resta ai lati di una colonna quando ridimensioni la finestra.
@@ -31,6 +35,20 @@ Il confronto con il mockup lo fai tu. L’estensione misura la pagina aperta e d
 4. Premi `Esc` per annullare la selezione. Premi di nuovo `Esc` per uscire dalla modalità di misura e tornare a usare i link della pagina.
 
 Se selezioni il testo invece del pulsante che lo contiene, usa `↑` per risalire all’elemento padre e `↓` per tornare a un figlio. Con il righello, tieni premuto `Shift` mentre trascini per tracciare una linea orizzontale, verticale o a 45°.
+
+## 📸 Altri due esempi dalla demo
+
+### Misurare una diagonale
+
+Premi `R` e trascina dall’angolo in alto a sinistra di D1 a quello in basso a destra di D2. Il righello mostra **180 px** in orizzontale, **190 px** in verticale e **262 px** lungo la diagonale.
+
+![Ruler traccia la diagonale verde tra D1 e D2 e mostra le componenti orizzontale e verticale](docs/screenshots/ruler.png)
+
+### Capire dove finisce il padding
+
+Premi `B` e seleziona l’elemento con il bordo viola. Sul lato destro, i **20 px** di padding separano il contenuto dal bordo. I **24 px** di margine restano all’esterno.
+
+![Box model evidenzia il contenuto in azzurro, il padding in verde, il bordo in giallo e il margine in arancione](docs/screenshots/box-model.png)
 
 ## 🔒 Privacy e limiti
 
